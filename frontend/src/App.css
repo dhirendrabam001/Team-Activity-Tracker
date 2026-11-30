@@ -1,0 +1,70 @@
+.app-layout {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--surface-canvas);
+}
+
+.app-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-content {
+  width: min(1150px, 100%);
+  margin-inline: auto;
+  padding: 20px;
+}
+
+.app-welcome {
+  padding: clamp(24px, 5vw, 44px);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      var(--brand-tint),
+      transparent 48%
+    ),
+    var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+}
+
+.app-welcome-eyebrow {
+  color: var(--brand-hover);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.app-welcome h2 {
+  max-width: 620px;
+  margin: 12px 0 10px;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.app-welcome p {
+  max-width: 540px;
+  line-height: 1.7;
+}
+
+.app-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  background: rgba(0, 0, 0, 0.58);
+  border: 0;
+}
+
+@media (min-width: 992px) {
+  .app-sidebar-backdrop {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-content {
+    padding: 20px 16px;
+  }
+}

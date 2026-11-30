@@ -1,0 +1,200 @@
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px clamp(18px, 3vw, 36px);
+  background: var(--surface-canvas);
+  border-bottom: 1px solid var(--line-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.app-navbar-heading,
+.app-navbar-actions,
+.app-navbar-profile {
+  display: flex;
+  align-items: center;
+}
+
+.app-navbar-heading {
+  min-width: 0;
+  gap: 14px;
+}
+
+.app-navbar-title-group {
+  min-width: 0;
+}
+
+.app-navbar-title {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.app-navbar-subtitle {
+  margin-top: 2px;
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+}
+
+.app-navbar-menu {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-control);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.app-navbar-menu:hover {
+  color: var(--ink-primary);
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+.app-navbar-actions {
+  gap: 20px;
+}
+
+.app-navbar-search {
+  display: flex;
+  width: min(320px, 30vw);
+  height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px 0 12px;
+  color: var(--ink-muted);
+  background: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-control);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.app-navbar-search:focus-within {
+  border-color: var(--line-focus);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.app-navbar-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 0.82rem;
+}
+
+.app-navbar-search input::placeholder {
+  color: var(--ink-muted);
+}
+
+.app-navbar-search input:focus-visible {
+  outline: 0;
+}
+
+.app-navbar-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--line-strong);
+}
+
+.app-navbar-profile {
+  gap: 9px;
+}
+
+.app-navbar-avatar {
+  width: 36px;
+  height: 36px;
+  color: var(--ink-on-brand);
+  background: var(--brand);
+  border: 0;
+}
+
+.app-navbar-profile-name {
+  max-width: 140px;
+  overflow: hidden;
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .app-navbar-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-navbar {
+    min-height: 72px;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .app-navbar-actions {
+    gap: 12px;
+  }
+
+  .app-navbar-search {
+    width: 40px;
+    padding-inline: 10px;
+    cursor: text;
+  }
+
+  .app-navbar-search input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .app-navbar-search:focus-within {
+    position: absolute;
+    right: 16px;
+    left: 16px;
+    z-index: 1;
+    width: auto;
+    background: var(--surface-card);
+  }
+
+  .app-navbar-search:focus-within input {
+    position: static;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+  }
+
+  .app-navbar-divider,
+  .app-navbar-profile-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-navbar-menu,
+  .app-navbar-search {
+    transition: none;
+  }
+}

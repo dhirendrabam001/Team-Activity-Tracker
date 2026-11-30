@@ -1,0 +1,178 @@
+.tasks-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+
+}
+
+@media (max-width: 575.98px) {
+  .tasks-page {
+    padding: 16px;
+  }
+}
+
+.tasks-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  background-color: var(--brand);
+  color: var(--ink-on-brand);
+  border: 1px solid var(--brand);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.tasks-btn-primary:hover {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.tasks-search-wrap {
+  position: relative;
+}
+
+.tasks-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.tasks-input,
+.tasks-input:focus,
+.tasks-select,
+.tasks-select:focus {
+  background-color: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-control);
+  color: var(--ink-primary);
+  box-shadow: none;
+}
+
+.tasks-input,
+.tasks-input:focus {
+  padding-left: 34px;
+}
+
+.tasks-input:focus,
+.tasks-select:focus {
+  border-color: var(--line-focus);
+}
+
+.tasks-row {
+  background-color: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
+  padding: 14px 16px;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.tasks-row:hover {
+  border-color: var(--line-strong);
+  background-color: var(--surface-muted);
+}
+
+.tasks-title {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.tasks-project {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.tasks-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 550;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.tasks-badge.is-todo {
+  background-color: var(--tag-todo-bg);
+  color: var(--tag-todo-fg);
+}
+
+.tasks-badge.is-active {
+  background-color: var(--tag-active-bg);
+  color: var(--tag-active-fg);
+}
+
+.tasks-badge.is-done {
+  background-color: var(--tag-done-bg);
+  color: var(--tag-done-fg);
+}
+
+.tasks-prio {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: var(--radius-control);
+}
+
+.tasks-prio.is-low {
+  background-color: var(--prio-low-bg);
+  color: var(--prio-low-fg);
+}
+
+.tasks-prio.is-med {
+  background-color: var(--prio-med-bg);
+  color: var(--prio-med-fg);
+}
+
+.tasks-prio.is-high {
+  background-color: var(--prio-high-bg);
+  color: var(--prio-high-fg);
+}
+
+.tasks-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.tasks-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.tasks-icon-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--ink-primary);
+}
+
+.tasks-icon-btn.is-del:hover {
+  background-color: var(--alert-error-bg);
+  color: var(--alert-error-fg);
+}
