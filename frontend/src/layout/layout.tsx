@@ -7,7 +7,7 @@ import Sidebar from "../common/Sidebar/Sidebar";
 const userName = "Dhiren";
 
 const pageDetails: Record<string, { title: string; subtitle: string }> = {
-  "/": {
+  "/dashboard": {
     title: "Dashboard",
     subtitle: "Your team's work, all in one place",
   },

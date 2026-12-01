@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Calendar, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import CreateTaskForm from "../../ui/CreateTaskForm";
 import "./Tasks.css";
 
 const taskList = [
@@ -49,6 +50,7 @@ const Tasks = () => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("ALL");
   const [priority, setPriority] = useState("ALL");
+  const [showCreateForm, setShowCreateForm] = useState(false);
 
   const filteredTasks = taskList.filter((task) => {
     const matchesSearch =
@@ -85,7 +87,11 @@ const Tasks = () => {
           <p className="mt-1">Track task status, priority, and due dates.</p>
         </div>
 
-        <button type="button" className="tasks-btn-primary">
+        <button
+          type="button"
+          className="tasks-btn-primary"
+          onClick={() => setShowCreateForm(true)}
+        >
           <Plus size={16} />
           <span>New Task</span>
         </button>
@@ -190,6 +196,10 @@ const Tasks = () => {
           </div>
         ))}
       </div>
+
+      {showCreateForm && (
+        <CreateTaskForm onClose={() => setShowCreateForm(false)} />
+      )}
     </section>
   );
 };

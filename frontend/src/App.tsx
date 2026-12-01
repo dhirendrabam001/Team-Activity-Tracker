@@ -1,4 +1,6 @@
-import { Route, Routes, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import Login from "./auth/Login/Login";
+import Register from "./auth/Register/Register";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Layout from "./layout/layout";
 import Projects from "./pages/Projects/Projects";
@@ -39,24 +41,20 @@ function ProjectPage() {
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
       <Route element={<Layout />}>
-        <Route index element={<Dashboard />} />
+        <Route path="dashboard" element={<Dashboard />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:projectId" element={<ProjectPage />} />
         <Route path="tasks" element={<Tasks />} />
         <Route path="activity" element={<Activity />} />
         <Route path="settings" element={<Settings />} />
-        <Route
-          path="*"
-          element={
-            <PagePlaceholder
-              eyebrow="NOT FOUND"
-              title="Page not found"
-              description="The page you're looking for doesn't exist."
-            />
-          }
-        />
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

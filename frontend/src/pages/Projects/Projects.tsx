@@ -8,9 +8,22 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
+import CreateProjectForm from "../../ui/CreateProjectForm";
 import "./Projects.css";
 
-const projectList = [
+interface Project {
+  id: string;
+  name: string;
+  description: string;
+  status: "Active" | "In Review";
+  progress: number;
+  todo: number;
+  active: number;
+  done: number;
+  updated: string;
+}
+
+const projectList: Project[] = [
   {
     id: "1",
     name: "Website Redesign",
@@ -52,6 +65,7 @@ const projectList = [
 const Projects = () => {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
+  const [showCreateForm, setShowCreateForm] = useState(false);
 
   const filtered = projectList.filter((item) => {
     const matchesSearch =
@@ -69,7 +83,11 @@ const Projects = () => {
           <p className="mt-1">Manage team projects and open task boards.</p>
         </div>
 
-        <button type="button" className="proj-btn-primary">
+        <button
+          type="button"
+          className="proj-btn-primary"
+          onClick={() => setShowCreateForm(true)}
+        >
           <Plus size={16} />
           <span>New Project</span>
         </button>
@@ -175,6 +193,10 @@ const Projects = () => {
           </div>
         ))}
       </div>
+
+      {showCreateForm && (
+        <CreateProjectForm onClose={() => setShowCreateForm(false)} />
+      )}
     </section>
   );
 };

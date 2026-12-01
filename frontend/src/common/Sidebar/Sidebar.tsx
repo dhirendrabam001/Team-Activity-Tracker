@@ -27,7 +27,7 @@ interface SidebarProps {
 }
 
 const workspaceLinks = [
-  { to: "/", label: "Dashboard", Icon: LayoutDashboard, end: true },
+  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard, end: true },
   { to: "/projects", label: "Projects", Icon: Folder, end: false },
   { to: "/tasks", label: "My Tasks", Icon: CheckSquare, end: false },
   { to: "/activity", label: "Activity", Icon: CalendarDays, end: false },
