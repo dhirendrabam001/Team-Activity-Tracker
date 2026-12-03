@@ -108,6 +108,12 @@
   color: var(--tag-done-fg);
 }
 
+.act-icon.is-deleted,
+.act-pill.is-deleted {
+  background-color: var(--alert-error-bg);
+  color: var(--alert-error-fg);
+}
+
 .act-text {
   font-size: 0.9rem;
   color: var(--ink-secondary);
@@ -126,6 +132,12 @@
   color: var(--ink-muted);
 }
 
+.act-details {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
 .act-pill {
   font-size: 0.7rem;
   font-weight: 600;
@@ -137,4 +149,13 @@
 .act-time {
   font-size: 0.78rem;
   color: var(--ink-muted);
+}
+
+.act-empty {
+  padding: 24px;
+  color: var(--ink-secondary);
+  background-color: var(--surface-card);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-card);
+  text-align: center;
 }

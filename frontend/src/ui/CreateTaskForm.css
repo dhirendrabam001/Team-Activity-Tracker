@@ -41,6 +41,16 @@
   background: var(--surface-card);
 }
 
+.ctf-project-readonly {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--ink-secondary);
+  background: var(--surface-muted);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  font-size: 0.88rem;
+}
+
 .ctf-managed-fields {
   margin-top: 16px;
   padding: 10px 12px;
