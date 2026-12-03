@@ -6,11 +6,17 @@ const generateToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: "1d" });
 };
 
-// Cookie options
-const cookieOptions = {
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieSecurityOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  path: "/",
+};
+
+const cookieOptions = {
+  ...cookieSecurityOptions,
   maxAge: 24 * 60 * 60 * 1000,
 };
 
@@ -154,11 +160,7 @@ const login = async (req, res, next) => {
 
 // Logout user
 const logout = (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-  });
+  res.clearCookie("token", cookieSecurityOptions);
 
   res.status(200).json({
     success: true,
